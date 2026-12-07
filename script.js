@@ -207,3 +207,26 @@ for (var i = 0; i < links.length; i++) {
 
   aplicarTema(raiz.getAttribute('data-tema') || 'claro');
 })();
+
+
+(function () {
+  var video = document.getElementById('projetoVideo');
+  if (!video) return;
+
+  var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduzMovimento || !('IntersectionObserver' in window)) return;
+
+  function tocarQuandoVisivel(entradas) {
+    var visivel = entradas[0].isIntersecting;
+
+    if (visivel) {
+      video.play().catch(function () {});
+      return;
+    }
+
+    video.pause();
+  }
+
+  var observador = new IntersectionObserver(tocarQuandoVisivel, { threshold: 0.25 });
+  observador.observe(video);
+})();
