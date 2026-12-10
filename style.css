@@ -923,6 +923,7 @@ a {
 }
 
 .projeto-descricao {
+  margin-top: 16px;
   font-size: 17px;
   line-height: 1.5;
   color: var(--cor-texto-2);
@@ -932,7 +933,6 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 24px;
   padding: 0;
   list-style: none;
 }
