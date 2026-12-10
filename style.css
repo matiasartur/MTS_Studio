@@ -922,8 +922,12 @@ a {
   letter-spacing: -0.03em;
 }
 
+.projeto-info {
+  margin-top: -10px;
+}
+
 .projeto-descricao {
-  margin-top: 16px;
+  margin-top: 20px;
   font-size: 17px;
   line-height: 1.5;
   color: var(--cor-texto-2);
