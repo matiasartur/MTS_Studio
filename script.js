@@ -210,16 +210,16 @@ for (var i = 0; i < links.length; i++) {
 
 
 (function () {
-  var video = document.getElementById('projetoVideo');
-  if (!video) return;
+  var videos = document.querySelectorAll('.projeto-video');
+  if (!videos.length) return;
 
   var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduzMovimento || !('IntersectionObserver' in window)) return;
 
-  function tocarQuandoVisivel(entradas) {
-    var visivel = entradas[0].isIntersecting;
+  function tocarOuPausar(entrada) {
+    var video = entrada.target;
 
-    if (visivel) {
+    if (entrada.isIntersecting) {
       video.play().catch(function () {});
       return;
     }
@@ -227,6 +227,13 @@ for (var i = 0; i < links.length; i++) {
     video.pause();
   }
 
+  function tocarQuandoVisivel(entradas) {
+    entradas.forEach(tocarOuPausar);
+  }
+
   var observador = new IntersectionObserver(tocarQuandoVisivel, { threshold: 0.25 });
-  observador.observe(video);
+
+  videos.forEach(function (video) {
+    observador.observe(video);
+  });
 })();
