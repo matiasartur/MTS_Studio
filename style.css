@@ -862,6 +862,18 @@ a {
   align-items: center;
 }
 
+.projeto + .projeto {
+  margin-top: 120px;
+}
+
+.projeto--invertido {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+}
+
+.projeto--invertido .projeto-vitrine {
+  order: 2;
+}
+
 .projeto-vitrine {
   display: block;
   border-radius: 20px;
@@ -1363,6 +1375,14 @@ a {
   .projeto {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
+  }
+
+  .projeto + .projeto {
+    margin-top: 80px;
+  }
+
+  .projeto--invertido .projeto-vitrine {
+    order: 0;
   }
 }
 
